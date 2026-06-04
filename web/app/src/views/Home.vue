@@ -27,8 +27,8 @@
         <!-- Search bar -->
         <SearchBar
           @search="handleSearch"
-          @update:showOnlyFailing="showOnlyFailing = $event"
-          @update:showRecentFailures="showRecentFailures = $event"
+          @update:showOnlyFailing="handleShowOnlyFailing"
+          @update:showRecentFailures="handleShowRecentFailures"
           @update:groupByGroup="groupByGroup = $event"
           @update:sortBy="sortBy = $event"
           @initializeCollapsedGroups="initializeCollapsedGroups"
@@ -473,6 +473,16 @@ const refreshData = () => {
 
 const handleSearch = (query) => {
   searchQuery.value = query
+  currentPage.value = 1
+}
+
+const handleShowOnlyFailing = (value) => {
+  showOnlyFailing.value = value
+  currentPage.value = 1
+}
+
+const handleShowRecentFailures = (value) => {
+  showRecentFailures.value = value
   currentPage.value = 1
 }
 
